@@ -180,7 +180,7 @@ public class LoggingCallback {
         // 생성된 응답
         if (response != null && !response.getResults().isEmpty()) {
             Generation generation = response.getResults().get(0);
-            String content = generation.getOutput().getContent();
+            String content = generation.getOutput().getText();
             log.info("응답: {}", content);
         }
         log.info("========================================");
@@ -276,7 +276,7 @@ public class MonitoredChatService {
         // Callback: onResponse 단계
         loggingCallback.onResponse(userMessage, response, duration);
 
-        return response.getResult().getOutput().getContent();
+        return response.getResult().getOutput().getText();
     }
 }
 ```

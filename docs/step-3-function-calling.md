@@ -460,7 +460,7 @@ mvn spring-boot:run
 ### 2. Function Calling 테스트
 
 ```bash
-curl "http://localhost:8080/api/test/function-calling?message=10과20의합은얼마야?"
+curl -G "http://localhost:8080/api/test/function-calling" --data-urlencode "message=10과20의합은얼마야?"
 ```
 
 **예상 응답:**
@@ -471,7 +471,7 @@ curl "http://localhost:8080/api/test/function-calling?message=10과20의합은�
 ### 3. 곱하기 테스트
 
 ```bash
-curl "http://localhost:8080/api/test/function-calling?message=5와7을곱해줘"
+curl -G "http://localhost:8080/api/test/function-calling" --data-urlencode "message=5와7을곱해줘"
 ```
 
 **예상 응답:**

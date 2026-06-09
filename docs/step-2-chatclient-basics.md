@@ -465,7 +465,7 @@ mvn spring-boot:run
 ### 2. Ollama 테스트
 
 ```bash
-curl "http://localhost:8080/api/chat/ollama?question=안녕하세요 반갑습니다"
+curl -G "http://localhost:8080/api/chat/ollama" --data-urlencode "question=안녕하세요 반갑습니다"
 ```
 
 **예상 응답:**
@@ -477,7 +477,7 @@ curl "http://localhost:8080/api/chat/ollama?question=안녕하세요 반갑습�
 ### 3. Gemini 테스트
 
 ```bash
-curl "http://localhost:8080/api/chat/gemini?question=안녕하세요 반갑습니다"
+curl -G "http://localhost:8080/api/chat/gemini" --data-urlencode "question=안녕하세요 반갑습니다"
 ```
 
 **예상 응답:**
