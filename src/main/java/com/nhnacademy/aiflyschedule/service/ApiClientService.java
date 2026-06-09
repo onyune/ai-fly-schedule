@@ -13,6 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -78,6 +79,7 @@ public class ApiClientService {
     /**
      * 전체 공항 목록 조회
      */
+    @Cacheable(value = "airportListCache")
     public List<AirportInfoResponse> getAirportList(){
         try{
             String url = UriComponentsBuilder.fromUriString(apiProperties.getUrl() + "/GetArprtList")

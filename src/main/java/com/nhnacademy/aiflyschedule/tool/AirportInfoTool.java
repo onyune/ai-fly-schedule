@@ -17,8 +17,6 @@ import org.springframework.stereotype.Component;
 public class AirportInfoTool {
     private final ApiClientService apiClientService;
 
-    private Map<String, String> airportCodeCache;
-
     /**
      * 전체 공항 목록 조회
      */
@@ -28,14 +26,7 @@ public class AirportInfoTool {
     public List<AirportInfoResponse> getAirportList(){
         log.info("MCP Tool 호출 : getAirportList");
 
-        List<AirportInfoResponse> airports = apiClientService.getAirportList();
-
-        airportCodeCache = airports.stream()
-                .collect(Collectors.toMap(
-                        AirportInfoResponse::airportName,
-                        AirportInfoResponse::airportId
-                ));
-        return airports;
+        return apiClientService.getAirportList();
     }
 
     /**
@@ -46,10 +37,13 @@ public class AirportInfoTool {
     "지원하는 공항: 김포, 인천, 김해, 광주, 제주, 대구, 청주, 양양, 울산, 여수, 사천, 무안 등")
     public String getAirportCode(@ToolParam(description = "공항 이름 (예: 광주, 김포, 제주") String airportName){
         log.info("MCP Tool 호출: getAirportCode(airportName={})", airportName);
-        if(airportCodeCache==null){
-            getAirportList();
-        }
-        String code = airportCodeCache.get(airportName);
+
+        List<AirportInfoResponse> airports = apiClientService.getAirportList();
+        String code = airports.stream()
+                .filter(airport -> airport.airportName().equals(airportName))
+                .map(AirportInfoResponse::airportId)
+                .findFirst()
+                .orElse(null);
 
         if (code == null) {
             log.warn("공항 코드를 찾을 수 없음: {}", airportName);
